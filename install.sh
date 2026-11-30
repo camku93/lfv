@@ -129,7 +129,8 @@ have lf || die "lf could not be installed, so lfv cannot work. Install lf, then 
 say "Installing lfv to $PREFIX"
 if ! { sudo install -Dm755 lfv "$PREFIX/bin/lfv" &&
 	sudo install -Dm755 previewer "$PREFIX/share/lfv/previewer" &&
-	sudo install -Dm755 cleaner "$PREFIX/share/lfv/cleaner"; }; then
+	sudo install -Dm755 cleaner "$PREFIX/share/lfv/cleaner" &&
+	sudo install -Dm644 icons "$PREFIX/share/lfv/icons"; }; then
 	die "Could not install lfv."
 fi
 

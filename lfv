@@ -14,7 +14,14 @@ if [ -z "$share" ]; then
 	exit 1
 fi
 
-set -- -command "set previewer '$share/previewer'; set cleaner '$share/cleaner'" "$@"
+icons=
+if [ "${LFV_ICONS:-1}" != 0 ] && [ -f "$share/icons" ] && fc-list 2>/dev/null | grep -qi 'nerd font'; then
+	LF_ICONS=$(awk 'NF == 2 && $1 !~ /^#/ { printf "%s=%s:", $1, $2 }' "$share/icons")${LF_ICONS:-}
+	export LF_ICONS
+	icons='; set icons true'
+fi
+
+set -- -command "set previewer '$share/previewer'; set cleaner '$share/cleaner'$icons" "$@"
 
 ub='' out=${LFV_OUTPUT:-}
 if command -v ueberzugpp >/dev/null 2>&1; then
